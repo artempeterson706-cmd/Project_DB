@@ -1,4 +1,3 @@
--- 0. Создание типов ENUM для PostgreSQL
 CREATE TYPE master_spec AS ENUM ('Механик', 'Электрик', 'Кузовщик', 'Диагност');
 CREATE TYPE order_status AS ENUM ('Новый', 'В работе', 'Ожидает запчасти', 'Выполнен', 'Отменен');
 
@@ -92,13 +91,13 @@ INSERT INTO client (id_client, fio, telephone, email) VALUES
 (6, 'Морозова Ольга Павловна', '89824445566', NULL);
 
 INSERT INTO car (vin_code, id_client, id_model, year_of_manufacture) VALUES
-('JTNBF46K103012345', 1, 1, 2019), -- Toyota Camry (Иванов)
-('Z94CB41BAGR123456', 1, 5, 2021), -- Hyundai Solaris (Иванов)
-('XWEHC512AB0065432', 2, 3, 2018), -- Kia Rio (Смирнова)
-('XTA219010J0543210', 3, 6, 2022), -- Lada Vesta (Кузнецов)
-('WBAKS410900H98765', 4, 7, 2020), -- BMW X5 (Попова)
-('XW8ZZZ61ZJG011223', 5, 8, 2017), -- Volkswagen Polo (Соколов)
-('TMBJG7NE5K0099887', 6, 9, 2023); -- Skoda Octavia (Морозова)
+('JTNBF46K103012345', 1, 1, 2019), 
+('Z94CB41BAGR123456', 1, 5, 2021), 
+('XWEHC512AB0065432', 2, 3, 2018), 
+('XTA219010J0543210', 3, 6, 2022), 
+('WBAKS410900H98765', 4, 7, 2020), 
+('XW8ZZZ61ZJG011223', 5, 8, 2017), 
+('TMBJG7NE5K0099887', 6, 9, 2023); 
 
 
 INSERT INTO master (id_master, fio_master, telephone, specialization) VALUES
@@ -120,11 +119,11 @@ INSERT INTO service (id_service, name_service) VALUES
 
 INSERT INTO orders (id_order, id_client, vin_code, date_received, date_completed, status) VALUES
 (1, 1, 'JTNBF46K103012345', '2026-11-10', '2026-11-11', 'Выполнен'),
-(2, 2, 'XWEHC512AB0065432', '2026-11-18', NULL, 'В работе'),           -- Смирнова сейчас в ремонте
-(3, 3, 'XTA219010J0543210', '2026-11-19', NULL, 'Ожидает запчасти'),   -- Кузнецов сейчас в ремонте
+(2, 2, 'XWEHC512AB0065432', '2026-11-18', NULL, 'В работе'),           
+(3, 3, 'XTA219010J0543210', '2026-11-19', NULL, 'Ожидает запчасти'),   
 (4, 4, 'WBAKS410900H98765', '2026-11-15', '2026-11-17', 'Выполнен'),
-(5, 5, 'XW8ZZZ61ZJG011223', '2026-11-22', NULL, 'Новый'),              -- Соколов только сдал авто
-(6, 1, 'Z94CB41BAGR123456', '2026-11-23', NULL, 'В работе');           -- Иванов (вторая машина) сейчас в ремонте
+(5, 5, 'XW8ZZZ61ZJG011223', '2026-11-22', NULL, 'Новый'),              
+(6, 1, 'Z94CB41BAGR123456', '2026-11-23', NULL, 'В работе');           
 
 
 INSERT INTO order_detail (id_order, id_service, id_master, price) VALUES
