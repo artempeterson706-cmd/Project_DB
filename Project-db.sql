@@ -1,4 +1,3 @@
--- 0. Создание типов ENUM для PostgreSQL
 CREATE TYPE master_spec AS ENUM ('Механик', 'Электрик', 'Кузовщик', 'Диагност');
 CREATE TYPE order_status AS ENUM ('Новый', 'В работе', 'Ожидает запчасти', 'Выполнен', 'Отменен');
 
