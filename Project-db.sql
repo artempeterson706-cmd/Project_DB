@@ -644,8 +644,13 @@ SELECT name_service, COUNT(*) AS total_orders
 FROM order_detail od
 JOIN service s ON od.id_service = s.id_service
 GROUP BY name_service
-ORDER BY total_orders DESC
-LIMIT 1;
+HAVING COUNT(*) = (
+    SELECT COUNT(*)
+    FROM order_detail
+    GROUP BY id_service
+    ORDER BY COUNT(*) DESC
+    LIMIT 1
+);
 
 
 
@@ -661,11 +666,12 @@ LIMIT 1;
 
 
 --Задание 4: найти выручку за текущий месяц(взял ноябрь)--
-SELECT SUM(price) AS november_revenue
+SELECT SUM(price) AS december_revenue
 FROM orders o
 JOIN order_detail od ON o.id_order = od.id_order
 WHERE status = 'Выполнен'
-AND date_completed BETWEEN '2026-11-01' AND '2026-11-30';
+AND DATE_TRUNC('month', date_completed) = DATE_TRUNC('month', CURRENT_DATE);
+
 
 
 --Задание 5: сколько клиентов приходило 2 и более раз--
